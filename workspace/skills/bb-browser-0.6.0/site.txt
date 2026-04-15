@@ -1,0 +1,27 @@
+基于你最近 30 天的浏览记录：
+
+🎯 你常用这些网站，可以直接用：
+
+  x.com                640 次访问    6 个命令
+    试试: bb-browser site twitter/bookmarks --count 10
+
+  github.com           250 次访问    6 个命令
+    试试: bb-browser site github/fork epiral/bb-sites
+
+  www.baidu.com        177 次访问    1 个命令
+    试试: bb-browser site baidu/search "Claude Code"
+
+  xueqiu.com           100 次访问    6 个命令
+    试试: bb-browser site xueqiu/feed
+
+  www.google.com       42 次访问    1 个命令
+    试试: bb-browser site google/search "bb-browser"
+
+  www.youtube.com      37 次访问    6 个命令
+    试试: bb-browser site youtube/channel '@programmingwithmosh'
+
+  movie.douban.com     17 次访问    5 个命令
+    试试: bb-browser site douban/comments 1292052
+
+  www.bilibili.com     15 次访问    9 个命令
+    试试: bb-browser site bilibili/comments BV1LGwHzrE4A

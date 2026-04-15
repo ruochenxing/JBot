@@ -1,0 +1,75 @@
+server:
+  port: 18790
+
+spring:
+  threads:
+    virtual:
+      enabled: true # 开启 Java 21 虚拟线程支持
+
+llm:
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:sk-xxx} # 建议通过环境变量注入
+    main-model: ${DASHSCOPE_MAIN_MODEL:qwen3-max} # 主逻辑模型，支持 Tool Calling
+    vision-model: ${DASHSCOPE_VISION_MODEL:qwen3.5-plus} # 视觉预处理模型
+    audio-model: ${DASHSCOPE_AUDIO_MODEL:qwen3-asr-flash} # 音频预处理模型
+    multimodal-model: ${DASHSCOPE_MULTIMODAL_MODEL:} # qwen3.5-plus 多模态模型，留空则不启用多模态直接处理分支
+
+  google:
+    gemini:
+      api-key: ${GOOGLE_API_KEY:xxx-5p-xxx}
+      model-name: ${GOOGLE_MODEL_NAME:gemini-3.1-flash-lite-preview}
+
+  lmstudio:
+    api-key: ${LMSTUDIO_API_KEY:no-key}
+    base-url: ${LMSTUDIO_BASE_URL:http://localhost:1234/v1}
+    model-name: ${LMSTUDIO_MODEL_NAME:qwen/qwen3.5-9b}
+    support-vision: true
+
+feishu:
+  app-id: ${FEISHU_APP_ID:cli_xxx}
+  app-secret: ${FEISHU_APP_SECRET:xxx}
+  enabled: true
+netcat:
+  enabled: false
+  port: 9999
+
+jbot:
+  llm:
+    provider: ${LLM_PROVIDER:dashscope} # dashscope, lmstudio, or gemini
+  mcp:
+    enabled: true
+    config-path: mcp_config.json
+  tools:
+    restrict-to-workspace: true # 限制文件/命令操作在工作目录内
+    exec:
+      enabled: true   # 执行命令工具
+      timeout: 60     # 命令执行超时时间（秒）
+    file:
+      enabled: true   # 文件读写工具
+    message:
+      enabled: true   # 发送消息工具
+    screenshot:
+      enabled: true
+    tavily:
+      enabled: false   # 网页搜索/抓取工具
+      search:
+        api-key: ${TAVILY_API_KEY:tvly-dev-BVoze-xxx} # Tavily API Key
+    browser:
+      enabled: false
+    computer:
+      enabled: false
+  agents:
+    defaults:
+      workspace: ${JBOT_WORKSPACE:/Users/xxx/Documents/myprojects/jbot/workspace} # 默认工作目录
+
+logging:
+  level:
+    io.jbot: DEBUG
+    org.springframework: INFO
+  file:
+    name: logs/jbot.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB
